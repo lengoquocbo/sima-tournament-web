@@ -598,15 +598,83 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   font-size: 12px;
   line-height: 1.8;
 }
-.achievement-grid {
+.achievement-carousel {
+  position: relative;
+}
+.achievement-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.achievement-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+}
+.achievement-progress strong {
+  color: var(--green-700);
+  font-size: 17px;
+}
+.achievement-progress span {
+  width: 72px;
+  height: 1px;
+  background: var(--line-dark);
+}
+.achievement-progress small {
+  font-size: 10px;
+}
+.achievement-controls {
+  display: flex;
+  gap: 8px;
+}
+.achievement-controls button {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green-800);
+  cursor: pointer;
+  transition: color .2s, background .2s, transform .2s;
+}
+.achievement-controls button:hover {
+  color: #fff;
+  background: var(--green-800);
+  transform: translateY(-2px);
+}
+.achievement-controls svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.achievement-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 32px) / 3);
   gap: 16px;
+  overflow-x: auto;
+  padding: 5px 2px 20px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+.achievement-track::-webkit-scrollbar {
+  display: none;
 }
 .achievement-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  scroll-snap-align: start;
   min-height: 300px;
   padding: 27px;
   overflow: hidden;
@@ -675,7 +743,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   font-size: 10px;
 }
 .achievement-card.featured {
-  grid-column: 1 / -1;
   color: #fff;
   background:
     radial-gradient(circle at 90% 0, rgba(196,240,82,.15), transparent 32%),
@@ -683,7 +750,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   border-color: var(--green-900);
 }
 .achievement-card.featured::after {
-  content: "04";
+  content: attr(data-number);
   position: absolute;
   right: 22px;
   bottom: -33px;
@@ -700,6 +767,26 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   color: var(--lime);
 }
 .achievement-card.featured > p { color: rgba(255,255,255,.62); }
+.achievement-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+.achievement-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--line-dark);
+  cursor: pointer;
+  transition: width .25s, background .25s;
+}
+.achievement-dots button.active {
+  width: 28px;
+  background: var(--green-700);
+}
 
 /* Coaching */
 .coaching-section {
@@ -1329,8 +1416,7 @@ td small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 9
   .founder-story { grid-template-columns: 1fr; gap: 10px; }
   .founder-values { gap: 11px; }
   .founder-values article { grid-template-columns: 1fr; padding: 22px; }
-  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
-  .achievement-card.featured { grid-column: 1 / -1; }
+  .achievement-track { grid-auto-columns: calc((100% - 16px) / 2); }
   .coaching-layout { grid-template-columns: minmax(0, 1fr) minmax(340px, .86fr); gap: 48px; }
   .coaching-description { grid-template-columns: 1fr; gap: 10px; }
   .spotlight-grid, .groups-grid { grid-template-columns: 1fr; }
@@ -1401,8 +1487,9 @@ td small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 9
   .founder-values article { grid-template-columns: auto 1fr; min-height: 0; }
   .home-section-heading { grid-template-columns: 1fr; gap: 19px; margin-bottom: 36px; }
   .home-section-heading h2 { font-size: 37px; }
-  .achievement-grid { grid-template-columns: 1fr; }
-  .achievement-card, .achievement-card.featured { grid-column: auto; min-height: 275px; }
+  .achievement-track { grid-auto-columns: min(86%, 330px); }
+  .achievement-card { min-height: 275px; }
+  .achievement-progress span { width: 48px; }
   .coaching-layout { grid-template-columns: 1fr; gap: 46px; }
   .coaching-copy h2 { font-size: 42px; }
   .coaching-description { grid-template-columns: 1fr; }

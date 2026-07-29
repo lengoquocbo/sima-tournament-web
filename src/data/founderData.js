@@ -33,33 +33,40 @@ export const coreValues = [
 export const achievements = [
   {
     number: "01",
-    icon: "medal",
-    award: "Giải Ba",
+    icon: "trophy",
+    award: "Giải Nhất",
     title: "Đơn Nam",
-    event: "Giải Cầu lông các Câu lạc bộ tỉnh Quảng Nam.",
+    event: "Giải Cán bộ, Công nhân, Viên chức và Người lao động tỉnh Quảng Nam.",
   },
   {
     number: "02",
-    icon: "trophy",
-    award: "Giải Nhì",
-    title: "Đôi Nam Nữ",
-    event: "Giải Cầu lông Công chức, Viên chức và Người lao động thành phố Đà Nẵng.",
-  },
-  {
-    number: "03",
-    icon: "trophy",
-    award: "Giải Nhì",
-    title: "Đôi Nam",
-    event: "Giải Cầu lông Công chức, Viên chức và Người lao động tỉnh Quảng Nam.",
-  },
-  {
-    number: "04",
     icon: "star",
     award: "02 Huy chương Vàng",
     title: "Thành tích huấn luyện",
     event: "Huấn luyện viên Đội Cầu lông tỉnh Quảng Nam tham dự Hội khỏe Phù Đổng toàn quốc.",
     details: ["Đơn nữ", "Đôi nam"],
     featured: true,
+  },
+  {
+    number: "03",
+    icon: "trophy",
+    award: "Giải Nhì",
+    title: "Đôi Nam Nữ",
+    event: "Giải Cầu lông Công chức, Viên chức và Người lao động thành phố Đà Nẵng.",
+  },
+  {
+    number: "04",
+    icon: "trophy",
+    award: "Giải Nhì",
+    title: "Đôi Nam",
+    event: "Giải Cầu lông Công chức, Viên chức và Người lao động tỉnh Quảng Nam.",
+  },
+  {
+    number: "05",
+    icon: "medal",
+    award: "Giải Ba",
+    title: "Đơn Nam",
+    event: "Giải Cầu lông các Câu lạc bộ tỉnh Quảng Nam.",
   },
 ];
 
