@@ -32,12 +32,13 @@ export default function AchievementsSection() {
 
   const moveTo = (nextIndex) => {
     const normalizedIndex = (nextIndex + achievements.length) % achievements.length;
-    const card = trackRef.current?.children[normalizedIndex];
+    const track = trackRef.current;
+    const card = track?.children[normalizedIndex];
 
-    card?.scrollIntoView({
+    if (!track || !card) return;
+    track.scrollTo({
+      left: card.offsetLeft - track.offsetLeft,
       behavior: "smooth",
-      block: "nearest",
-      inline: "start",
     });
     setActiveIndex(normalizedIndex);
   };
@@ -48,12 +49,14 @@ export default function AchievementsSection() {
     const timer = window.setInterval(() => {
       setActiveIndex((currentIndex) => {
         const nextIndex = (currentIndex + 1) % achievements.length;
-        const card = trackRef.current?.children[nextIndex];
-        card?.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "start",
-        });
+        const track = trackRef.current;
+        const card = track?.children[nextIndex];
+        if (track && card) {
+          track.scrollTo({
+            left: card.offsetLeft - track.offsetLeft,
+            behavior: "smooth",
+          });
+        }
         return nextIndex;
       });
     }, 4500);
